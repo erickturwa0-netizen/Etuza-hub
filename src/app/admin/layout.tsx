@@ -9,6 +9,7 @@ import {
   Wallet,
   AlertTriangle,
   Shield,
+  MessageSquare,
 } from "lucide-react";
 import LogoutButton from "@/components/LogoutButton";
 
