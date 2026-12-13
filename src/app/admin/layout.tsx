@@ -18,7 +18,7 @@ const nav = [
   { href: "/admin/content/new", label: "Add Content", icon: Plus },
   { href: "/admin/payments", label: "Malipo", icon: Wallet },
   { href: "/admin/vpn", label: "VPN", icon: Shield },
-  { href: "/admin/reports", label: "Ripoti", icon: AlertTriangle },
+  { href: "/admin/reports", label: "Ripoti", icon: AlertTriangle },\n  { href: "/admin/movie-requests", label: "Movie Requests", icon: MessageSquare },
   { href: "/admin/users", label: "Users", icon: Users },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
