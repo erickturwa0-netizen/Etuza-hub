@@ -13,10 +13,12 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Taarifa si sahihi." }, { status: 400 });
     }
     await ensureMovieRequestSchema();
-    await prisma.$executeRawUnsafe(
-      `UPDATE "MovieRequest" SET read_at = NOW(), updated_at = NOW() WHERE device_id = $1 AND id = ANY($2::text[])`,
-      deviceId, ids
-    );
+    for (const id of ids) {
+      await prisma.$executeRawUnsafe(
+        `UPDATE "MovieRequest" SET read_at = NOW(), updated_at = NOW() WHERE device_id = $1 AND id = $2`,
+        deviceId, id
+      );
+    }
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("movie request ack", error);
