@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Bell, CheckCircle2, Clock3, MessageSquare, Send } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Bell, CheckCircle2, MessageSquare, RefreshCw, Send } from "lucide-react";
 
 export type MovieRequestRow = {
   id: string;
@@ -19,6 +19,20 @@ export default function AdminMovieRequests({ initialRequests }: { initialRequest
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState("");
+
+  async function refreshRequests() {
+    try {
+      const response = await fetch("/api/admin/movie-requests", { cache: "no-store" });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (Array.isArray(data.requests)) setRequests(data.requests);
+    } catch { /* keep the last loaded requests visible */ }
+  }
+
+  useEffect(() => {
+    const timer = window.setInterval(refreshRequests, 30000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   async function saveReply(item: MovieRequestRow) {
     const reply = (drafts[item.id] ?? item.adminReply ?? "").trim();
@@ -46,7 +60,10 @@ export default function AdminMovieRequests({ initialRequests }: { initialRequest
           <h1 className="text-xl sm:text-2xl font-bold">Movie Requests</h1>
           <p className="text-sm text-slate-400">Maombi ya filamu kutoka kwenye ETUZA HUB app.</p>
         </div>
-        <span className="rounded-full bg-amber-500/15 text-amber-300 px-3 py-1 text-xs font-semibold">{pending} pending</span>
+        <div className="flex items-center gap-2">
+          <span className="rounded-full bg-amber-500/15 text-amber-300 px-3 py-1 text-xs font-semibold">{pending} pending</span>
+          <button onClick={refreshRequests} className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 hover:bg-white/5"><RefreshCw className="w-3.5 h-3.5" /> Refresh</button>
+        </div>
       </div>
       {error ? <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 text-red-300 p-3 text-sm">{error}</p> : null}
       {requests.length === 0 ? (
