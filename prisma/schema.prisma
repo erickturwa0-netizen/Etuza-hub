@@ -181,6 +181,24 @@ model WebAuthnCredential {
   @@map("WebAuthnCredential")
 }
 
+
+model MovieRequest {
+  id         String    @id
+  deviceId   String    @map("device_id")
+  movieTitle String    @map("movie_title")
+  details    String?
+  status     String    @default("pending")
+  adminReply String?   @map("admin_reply")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @default(now()) @map("updated_at")
+  repliedAt  DateTime? @map("replied_at")
+  readAt     DateTime? @map("read_at")
+
+  @@index([deviceId, readAt])
+  @@index([status, createdAt])
+  @@map("MovieRequest")
+}
+
 model PaymentSettings {
   id                 String  @id @default("default")
   enabled            Boolean @default(false)
